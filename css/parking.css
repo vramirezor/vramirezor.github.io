@@ -31,7 +31,7 @@
 }
 
 .vehicle { position: relative; z-index: 1; width: 100%; max-width: 150px; margin-inline: auto; transition: transform 0.35s; }
-.vehicle img { width: 100%; height: auto; }
+.vehicle svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* Luces: dos conos de luz que se encienden en el puesto elegido. */
 .vehicle::after {

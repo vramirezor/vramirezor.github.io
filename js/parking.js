@@ -1,5 +1,7 @@
 import { element } from './dom.js';
 
+const SVG = 'http://www.w3.org/2000/svg';
+
 /**
  * El parqueadero: dibuja los puestos y muestra la ficha del elegido.
  * Recibe todo lo que necesita, así que no conoce ni el idioma guardado ni el resto de la página.
@@ -38,13 +40,10 @@ export function createParking({ bays, ticket, projects }) {
 }
 
 function createBay(project, number, onClick) {
-  const image = element('img', {
-    src: `assets/vehicles/${project.vehicle}.svg`, alt: '', width: 140, height: 262,
-  });
   const vehicle = element('span', {
     className: project.singleLight ? 'vehicle vehicle--single' : 'vehicle',
-    children: [image],
   });
+  vehicle.append(createDrawing(project.vehicle));
   const name = element('span', { className: 'bay__name' });
   const button = element('button', {
     type: 'button',
@@ -53,6 +52,17 @@ function createBay(project, number, onClick) {
   });
   button.addEventListener('click', onClick);
   return { button, name };
+}
+
+/** Con <use>, el dibujo hereda las variables de color de la página. */
+function createDrawing(vehicle) {
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('viewBox', '0 -12 140 262');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(SVG, 'use');
+  use.setAttribute('href', `assets/vehicles/${vehicle}.svg#vehicle`);
+  svg.append(use);
+  return svg;
 }
 
 function createTicket(project, number, language, spotLabel) {
