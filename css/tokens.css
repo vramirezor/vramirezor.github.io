@@ -6,38 +6,55 @@
 :root {
   color-scheme: light dark;
 
-  --floor: light-dark(#dededb, #141517);
-  --ink: light-dark(#232528, #ededea);
-  --asphalt: light-dark(#4b4e53, #222427);
-  --on-asphalt: #fff;
-  --on-color: #232528; /* texto sobre --ticket y --contact */
+  --floor: light-dark(#fff, #141517);      /* fondo de la página */
+  --ink: light-dark(#232528, #ededea);     /* texto */
+  --asphalt: light-dark(#eeefed, #222427); /* fondo del parqueadero */
+  --on-asphalt: light-dark(#232528, #fff);
+  --on-color: #232528;                     /* texto sobre --ticket y --contact */
 
-  /* Paleta amarillo, la inicial */
-  --paint: #ffd23f;  /* líneas del parqueadero */
-  --ticket: #fbd5dd; /* ficha del proyecto */
+  --paint: #ffd23f;                        /* líneas del parqueadero */
+  --name: light-dark(#232528, var(--paint)); /* nombre y números de los puestos */
+  --ticket: #ffd23f;                       /* ficha del proyecto */
+  --contact: #ffd23f;                      /* fondo de la sección de contacto */
+  --button: light-dark(#232528, var(--paint));
+  --on-button: light-dark(#fff, #232528);
 
-  --name: var(--paint);     /* nombre y números de los puestos */
-  --contact: var(--paint);  /* fondo de la sección de contacto */
-  --button: var(--paint);
-  --on-button: #232528;
-
+  --vehicle-white: #fff;
+  --vehicle-white-shade: #d2d5d9;
+  --vehicle-yellow: #ffc928;
+  --vehicle-yellow-shade: #dba40c;
+  --vehicle-pink: #f7b3c2;
+  --vehicle-pink-shade: #de8fa1;
   --beam-opacity: light-dark(#ffe98a66, #ffe98acc);
 
   --font-body: 'Barlow', system-ui, sans-serif;
   --font-sign: 'Barlow Condensed', Impact, sans-serif;
 
   --gutter: clamp(18px, 5vw, 72px);
-  --line: 7px;
+  --line: 8px;
 }
 
 :root[data-palette='rosa'] {
-  --paint: #fbc4d0;
-  --ticket: #ffe08a;
+  --floor: light-dark(#fff5f7, #1d181b);
+  --ink: light-dark(#33292e, #fbe3e8);
+  --asphalt: light-dark(#fbcdd8, #2f272b);
+  --on-asphalt: light-dark(#33292e, #fff);
+  --paint: light-dark(#fff, #fbcdd8);
+  --name: light-dark(#33292e, #fbcdd8);
+  --ticket: light-dark(#ffd95a, #fbcdd8);
+  --contact: light-dark(#ffd95a, #fbcdd8);
+  --button: light-dark(#33292e, #fbcdd8);
+  --on-button: light-dark(#fff, #33292e);
+  /* Sobre fondo rosa, los vehículos rosados pasan a gris para que se distingan. */
+  --vehicle-pink: light-dark(#7b7f86, #f7b3c2);
+  --vehicle-pink-shade: light-dark(#5f636a, #de8fa1);
 }
 
 :root[data-palette='gris'] {
-  --paint: #dfe1e4;
+  --asphalt: light-dark(#dcdee1, #222427);
+  --paint: light-dark(#fff, #dfe1e4);
   --ticket: #fbd5dd;
+  --contact: light-dark(#c9ccd1, #dfe1e4);
 }
 
 :root[data-theme='light'] { color-scheme: light; }
