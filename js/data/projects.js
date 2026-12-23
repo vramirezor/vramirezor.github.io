@@ -19,7 +19,7 @@ export const projects = [
     },
   },
   {
-    id: 'adopcion',
+    id: 'pet-adoption',
     vehicle: 'pets',
     name: { es: 'Adopción de mascotas', en: 'Pet adoption' },
     text: {
@@ -45,7 +45,7 @@ export const projects = [
     },
   },
   {
-    id: 'publicacion',
+    id: 'auto-publishing',
     vehicle: 'video',
     singleLight: true,
     name: { es: 'Publicación automática', en: 'Automated publishing' },
@@ -66,7 +66,7 @@ export const projects = [
     stack: { es: 'SQL, Google BigQuery', en: 'SQL, Google BigQuery' },
   },
   {
-    id: 'nube',
+    id: 'cloud',
     vehicle: 'cloud',
     name: { es: 'Nube y seguridad', en: 'Cloud and security' },
     text: {
