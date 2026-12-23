@@ -1,0 +1,91 @@
+.projects { padding-bottom: 56px; }
+.projects h2 { margin-bottom: 18px; font-size: 28px; font-weight: 700; line-height: 1.1; }
+
+.bays {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: var(--line) solid var(--paint);
+  border-right: var(--line) solid var(--paint);
+}
+
+.bay {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 8px 18px;
+  border: 0;
+  border-left: var(--line) solid var(--paint);
+  background: none;
+  text-align: center;
+}
+.bay:focus-visible { outline-offset: -10px; }
+.bay__number { color: var(--paint); font: 800 40px/1 var(--font-sign); }
+.bay__name {
+  position: relative;
+  z-index: 2;
+  padding: 8px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.vehicle { position: relative; z-index: 1; width: 100%; max-width: 150px; margin-inline: auto; transition: transform 0.35s; }
+.vehicle img { width: 100%; height: auto; }
+
+/* Luces: dos conos de luz que se encienden en el puesto elegido. */
+.vehicle::after {
+  content: '';
+  position: absolute;
+  inset: 92% 0 auto;
+  height: 62%;
+  background: linear-gradient(var(--beam-opacity), transparent);
+  clip-path: polygon(28% 0, 2% 100%, 48% 100%, 34% 0, 66% 0, 52% 100%, 98% 100%, 72% 0);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.vehicle--single::after { clip-path: polygon(47% 0, 25% 100%, 75% 100%, 53% 0); }
+
+.bay:hover .vehicle { transform: translateY(6px); }
+.bay[aria-pressed='true'] .vehicle { transform: translateY(12px); }
+.bay[aria-pressed='true'] .vehicle::after { opacity: 1; }
+.bay[aria-pressed='true'] .bay__name { background: var(--ticket); color: var(--on-color); }
+
+.ticket {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  margin-top: 56px;
+  scroll-margin-block: 24px;
+  border-radius: 10px;
+  background: var(--ticket);
+  color: var(--on-color);
+}
+.ticket:empty { display: none; }
+.ticket__stub { padding: 26px 30px; border-right: 4px dotted var(--on-color); font-weight: 600; }
+.ticket__number { font: 800 120px/0.95 var(--font-sign); }
+.ticket__body { display: grid; gap: 12px; align-content: start; padding: 26px 30px; }
+.ticket__body h3 { font-size: 44px; }
+.ticket__body p { max-width: 68ch; font-size: 18px; }
+.ticket__body .ticket__stack { font-size: 17px; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .bays { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .bays { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .ticket__stub {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 18px 24px;
+    border-right: 0;
+    border-bottom: 4px dotted var(--on-color);
+  }
+  .ticket__number { font-size: 64px; }
+  .ticket__body { padding: 22px 24px; }
+}

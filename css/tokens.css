@@ -1,0 +1,39 @@
+/*
+ * Variables globales de color, letra y medida. Ningún otro archivo CSS define colores del sitio.
+ * La paleta activa se elige en js/config.js. Para crear una, copia un bloque [data-palette].
+ * light-dark(a, b): a es el color en modo claro y b en modo oscuro.
+ */
+:root {
+  color-scheme: light dark;
+
+  --floor: light-dark(#dededb, #141517);
+  --ink: light-dark(#232528, #ededea);
+  --asphalt: light-dark(#4b4e53, #222427);
+  --on-asphalt: #fff;
+  --on-color: #232528; /* texto sobre --paint y --ticket */
+
+  /* Paleta amarillo, la inicial */
+  --paint: #ffd23f;  /* nombre, líneas del parqueadero y contacto */
+  --ticket: #fbd5dd; /* ficha del proyecto */
+
+  --beam-opacity: light-dark(#ffe98a66, #ffe98acc);
+
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-sign: 'Barlow Condensed', Impact, sans-serif;
+
+  --gutter: clamp(18px, 5vw, 72px);
+  --line: 7px;
+}
+
+:root[data-palette='rosa'] {
+  --paint: #fbc4d0;
+  --ticket: #ffe08a;
+}
+
+:root[data-palette='gris'] {
+  --paint: #dfe1e4;
+  --ticket: #fbd5dd;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
