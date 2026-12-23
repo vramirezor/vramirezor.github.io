@@ -10,7 +10,7 @@
  * Si un visitante usa los botones de idioma o modo oscuro, su elección gana.
  */
 export const config = {
-  palette: 'amarillo',
+  palette: 'rosa',
   language: 'auto',
   theme: 'auto',
   photo: 'assets/foto.jpg',
