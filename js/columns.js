@@ -1,6 +1,6 @@
 import { element } from './dom.js';
 
-/** Dibuja una fila de bloques con título y texto. */
+/** Renders a row of blocks, each with a title and text. */
 export function renderColumns(container, items, language) {
   container.replaceChildren(
     ...items.map(({ title, text }) => element('div', {

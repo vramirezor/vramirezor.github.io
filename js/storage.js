@@ -1,4 +1,4 @@
-/** Recuerda preferencias. Si el navegador lo bloquea, la página sigue funcionando. */
+/** Stores preferences. The page still works if the browser blocks storage. */
 export function load(key) {
   try {
     return localStorage.getItem(key);
@@ -11,6 +11,6 @@ export function save(key, value) {
   try {
     localStorage.setItem(key, value);
   } catch {
-    // Sin almacenamiento, la preferencia dura solo esta visita.
+    // Without storage, the preference only lasts for this visit.
   }
 }

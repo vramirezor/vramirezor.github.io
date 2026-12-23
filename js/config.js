@@ -1,13 +1,13 @@
 /**
- * Configuración global del sitio. Es lo primero que hay que mirar para cambiarlo.
+ * Global site settings. Start here when changing how the site looks or behaves.
  *
- * palette:  'amarillo', 'rosa' o 'gris'. Los colores de cada una están en css/tokens.css.
- * language: 'auto' (el del navegador del visitante), 'es' o 'en'.
- * theme:    'auto' (el del sistema del visitante), 'light' o 'dark'.
- * photo:    ruta de la foto, vertical. Con '' no se muestra.
- * cv:       el PDF que se descarga en cada idioma.
+ * palette:  'amarillo', 'rosa' or 'gris'. Their colors live in css/tokens.css.
+ * language: 'auto' (the visitor's browser language), 'es' or 'en'.
+ * theme:    'auto' (the visitor's system theme), 'light' or 'dark'.
+ * photo:    path to a portrait photo. Use '' to hide it.
+ * cv:       the PDF downloaded in each language.
  *
- * Si un visitante usa los botones de idioma o modo oscuro, su elección gana.
+ * A visitor's choice of language or theme always overrides these values.
  */
 export const config = {
   palette: 'rosa',

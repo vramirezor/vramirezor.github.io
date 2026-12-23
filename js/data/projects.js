@@ -1,8 +1,8 @@
 /**
- * Los proyectos, en el orden de los puestos.
- * Para agregar uno: copia un bloque, cambia los textos en `es` y `en`
- * y guarda su dibujo en assets/vehicles/<vehicle>.svg.
- * `singleLight` es para vehículos con una sola luz, como la moto.
+ * Projects, in bay order.
+ * To add one: copy a block, change its `es` and `en` texts
+ * and save its drawing as assets/vehicles/<vehicle>.svg.
+ * `singleLight` is for vehicles with one headlight, like the motorcycle.
  */
 export const projects = [
   {

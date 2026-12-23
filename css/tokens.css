@@ -1,21 +1,21 @@
 /*
- * Variables globales de color, letra y medida. Ningún otro archivo CSS define colores del sitio.
- * La paleta activa se elige en js/config.js. Para crear una, copia un bloque [data-palette].
- * light-dark(a, b): a es el color en modo claro y b en modo oscuro.
+ * Global color, font and size variables. No other CSS file defines site colors.
+ * Set the active palette in js/config.js. To create one, copy a [data-palette] block.
+ * light-dark(a, b): a is the light mode color, b is the dark mode color.
  */
 :root {
   color-scheme: light dark;
 
-  --floor: light-dark(#fff, #141517);      /* fondo de la página */
-  --ink: light-dark(#232528, #ededea);     /* texto */
-  --asphalt: light-dark(#eeefed, #222427); /* fondo del parqueadero */
+  --floor: light-dark(#fff, #141517);      /* page background */
+  --ink: light-dark(#232528, #ededea);     /* text */
+  --asphalt: light-dark(#eeefed, #222427); /* parking lot background */
   --on-asphalt: light-dark(#232528, #fff);
-  --on-color: #232528;                     /* texto sobre --ticket y --contact */
+  --on-color: #232528;                     /* text on --ticket and --contact */
 
-  --paint: #ffd23f;                        /* líneas del parqueadero */
-  --name: light-dark(#232528, var(--paint)); /* nombre y números de los puestos */
-  --ticket: #ffd23f;                       /* ficha del proyecto */
-  --contact: #ffd23f;                      /* fondo de la sección de contacto */
+  --paint: #ffd23f;                        /* parking lines */
+  --name: light-dark(#232528, var(--paint)); /* name and bay numbers */
+  --ticket: #ffd23f;                       /* project ticket */
+  --contact: #ffd23f;                      /* contact section background */
   --button: light-dark(#232528, var(--paint));
   --on-button: light-dark(#fff, #232528);
 
@@ -45,7 +45,7 @@
   --contact: light-dark(#ffd95a, #fbcdd8);
   --button: light-dark(#33292e, #fbcdd8);
   --on-button: light-dark(#fff, #33292e);
-  /* Sobre fondo rosa, los vehículos rosados pasan a gris para que se distingan. */
+  /* On the pink background, pink vehicles turn gray so they stand out. */
   --vehicle-pink: light-dark(#7b7f86, #f7b3c2);
   --vehicle-pink-shade: light-dark(#5f636a, #de8fa1);
 }

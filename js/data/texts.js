@@ -1,4 +1,4 @@
-/** Textos fijos de la página. Cada clave corresponde a un data-i18n del HTML. */
+/** Static page texts. Each key matches a data-i18n attribute in the HTML. */
 export const texts = {
   es: {
     pageTitle: 'Valentina Ramírez, ingeniería de sistemas',

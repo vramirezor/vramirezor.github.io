@@ -1,4 +1,4 @@
-/** Habilidades y formación: cada bloque es un título y un texto. */
+/** Skills and education: each block is a title and a text. */
 export const skills = [
   {
     title: { es: 'Datos', en: 'Data' },

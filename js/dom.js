@@ -1,4 +1,4 @@
-/** Crea un elemento con clase, texto e hijos. */
+/** Creates an element with a class, text and children. */
 export function element(tag, { className, text, children = [], ...attributes } = {}) {
   const node = document.createElement(tag);
   if (className) node.className = className;

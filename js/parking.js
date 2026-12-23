@@ -3,8 +3,8 @@ import { element } from './dom.js';
 const SVG = 'http://www.w3.org/2000/svg';
 
 /**
- * El parqueadero: dibuja los puestos y muestra la ficha del elegido.
- * Recibe todo lo que necesita, así que no conoce ni el idioma guardado ni el resto de la página.
+ * The parking lot: renders the bays and shows the ticket of the selected one.
+ * It receives everything it needs, so it knows nothing about stored settings or the rest of the page.
  */
 export function createParking({ bays, ticket, projects }) {
   let selectedId = projects[0].id;
@@ -54,7 +54,7 @@ function createBay(project, number, onClick) {
   return { button, name };
 }
 
-/** Con <use>, el dibujo hereda las variables de color de la página. */
+/** With <use>, the drawing inherits the page's color variables. */
 function createDrawing(vehicle) {
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('viewBox', '0 -12 140 262');

@@ -19,7 +19,7 @@ export function toggleTheme() {
   save(KEY, root.dataset.theme);
 }
 
-/** Avisa cuando cambia el tema, venga del botón o del sistema. */
+/** Runs the callback when the theme changes, from the button or the system. */
 export function onThemeChange(callback) {
   systemDark.addEventListener('change', callback);
   new MutationObserver(callback).observe(root, { attributeFilter: ['data-theme'] });
