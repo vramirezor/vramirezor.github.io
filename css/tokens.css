@@ -10,11 +10,16 @@
   --ink: light-dark(#232528, #ededea);
   --asphalt: light-dark(#4b4e53, #222427);
   --on-asphalt: #fff;
-  --on-color: #232528; /* texto sobre --paint y --ticket */
+  --on-color: #232528; /* texto sobre --ticket y --contact */
 
   /* Paleta amarillo, la inicial */
-  --paint: #ffd23f;  /* nombre, líneas del parqueadero y contacto */
+  --paint: #ffd23f;  /* líneas del parqueadero */
   --ticket: #fbd5dd; /* ficha del proyecto */
+
+  --name: var(--paint);     /* nombre y números de los puestos */
+  --contact: var(--paint);  /* fondo de la sección de contacto */
+  --button: var(--paint);
+  --on-button: #232528;
 
   --beam-opacity: light-dark(#ffe98a66, #ffe98acc);
 

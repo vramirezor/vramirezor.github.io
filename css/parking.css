@@ -20,7 +20,7 @@
   text-align: center;
 }
 .bay:focus-visible { outline-offset: -10px; }
-.bay__number { color: var(--paint); font: 800 40px/1 var(--font-sign); }
+.bay__number { color: var(--name); font: 800 40px/1 var(--font-sign); }
 .bay__name {
   position: relative;
   z-index: 2;
