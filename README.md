@@ -1,29 +1,31 @@
-# Portafolio de Valentina Ramírez
+# Valentina Ramírez's portfolio
 
-Sitio en HTML, CSS y JavaScript, sin frameworks ni instalación.
+A bilingual (Spanish and English) site in plain HTML, CSS and JavaScript. No frameworks, no build step.
 
-## Verlo en el computador
+Live at https://vramirezor.github.io
 
-Los módulos de JavaScript necesitan un servidor local; abrir `index.html` con doble clic no basta.
+## Run it locally
+
+JavaScript modules need a local server, so opening `index.html` directly is not enough.
 
     python -m http.server 8000
 
-Luego abre http://localhost:8000. En VS Code también sirve la extensión Live Server.
+Then open http://localhost:8000. The Live Server extension for VS Code works too.
 
-## Dónde cambiar cada cosa
+## Where to change things
 
-| Quiero cambiar | Archivo |
+| To change | Edit |
 | --- | --- |
-| La foto o el PDF de la CV | `assets/` y las rutas en `js/config.js` |
-| Un proyecto | `js/data/projects.js` |
-| Habilidades o formación | `js/data/profile.js` |
-| Los demás textos | `js/data/texts.js` (y el texto inicial en `index.html`) |
-| La paleta activa, el idioma o el tema inicial | `js/config.js` |
-| Los colores de cada paleta y las letras | `css/tokens.css` |
-| Los vehículos | `assets/vehicles/` |
+| The photo or the CV PDFs | `assets/` and the paths in `js/config.js` |
+| A project | `js/data/projects.js` |
+| Skills or education | `js/data/profile.js` |
+| Any other text | `js/data/texts.js` (and the initial text in `index.html`) |
+| The active palette, default language or theme | `js/config.js` |
+| Palette colors and fonts | `css/tokens.css` |
+| The vehicles | `assets/vehicles/` |
 
-## Cómo está organizado
+## How it is organized
 
-- `js/main.js` conecta las piezas; cada módulo hace una sola cosa: idioma, tema, parqueadero, columnas.
-- El contenido está separado del código: agregar un proyecto no toca la lógica.
-- `npm test` revisa que no falte ninguna traducción ni dibujo (necesita Node 20 o superior).
+- `js/main.js` wires the modules together. Each module does one thing: language, theme, parking lot, columns.
+- Content is separate from code, so adding a project never touches the logic.
+- `npm test` checks that no translation or drawing is missing (requires Node 20 or later).
