@@ -30,7 +30,7 @@ test('habilidades y formación están en los dos idiomas', () => {
 
 test('la configuración usa valores que existen', () => {
   const css = readFileSync(new URL('../css/tokens.css', import.meta.url), 'utf8');
-  assert.ok(config.palette === 'amarillo' || css.includes(`[data-palette='${config.palette}']`), config.palette);
+  assert.ok(config.palette === 'yellow' || css.includes(`[data-palette='${config.palette}']`), config.palette);
   assert.ok(['auto', 'es', 'en'].includes(config.language), config.language);
   for (const path of [config.photo, config.cv.es, config.cv.en].filter(Boolean)) {
     assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), path);

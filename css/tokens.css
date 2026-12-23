@@ -34,7 +34,7 @@
   --line: 8px;
 }
 
-:root[data-palette='rosa'] {
+:root[data-palette='pink'] {
   --floor: light-dark(#fff5f7, #1d181b);
   --ink: light-dark(#33292e, #fbe3e8);
   --asphalt: light-dark(#fbcdd8, #2f272b);
@@ -50,7 +50,7 @@
   --vehicle-pink-shade: light-dark(#5f636a, #de8fa1);
 }
 
-:root[data-palette='gris'] {
+:root[data-palette='gray'] {
   --asphalt: light-dark(#dcdee1, #222427);
   --paint: light-dark(#fff, #dfe1e4);
   --ticket: #fbd5dd;

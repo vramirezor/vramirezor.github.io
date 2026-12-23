@@ -1,7 +1,7 @@
 /**
  * Global site settings. Start here when changing how the site looks or behaves.
  *
- * palette:  'amarillo', 'rosa' or 'gris'. Their colors live in css/tokens.css.
+ * palette:  'yellow', 'pink' or 'gray'. Their colors live in css/tokens.css.
  * language: 'auto' (the visitor's browser language), 'es' or 'en'.
  * theme:    'auto' (the visitor's system theme), 'light' or 'dark'.
  * photo:    path to a portrait photo. Use '' to hide it.
@@ -10,7 +10,7 @@
  * A visitor's choice of language or theme always overrides these values.
  */
 export const config = {
-  palette: 'rosa',
+  palette: 'pink',
   language: 'auto',
   theme: 'auto',
   photo: 'assets/foto.jpg',
