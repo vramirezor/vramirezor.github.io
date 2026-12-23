@@ -13,7 +13,7 @@ export const config = {
   palette: 'pink',
   language: 'auto',
   theme: 'auto',
-  photo: 'assets/foto.jpg',
+  photo: 'assets/photo.jpg',
   cv: {
     es: 'assets/cv/Valentina_Ramirez_CV.pdf',
     en: 'assets/cv/Valentina_Ramirez_CV_EN.pdf',
