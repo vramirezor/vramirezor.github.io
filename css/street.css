@@ -1,4 +1,6 @@
 .projects { padding-bottom: 40px; background: var(--road); color: var(--on-road); }
+/* Overlaps the header by one pixel so the road never shows between them on scaled screens. */
+.projects .sky { margin-top: -1px; }
 .projects__title { position: relative; z-index: 1; color: var(--ink); font-size: 26px; font-weight: 600; }
 
 /* The drawing is 320 pixels wide, so --left, --width and --stop are measured on that scale. */
