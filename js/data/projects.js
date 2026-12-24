@@ -1,13 +1,12 @@
 /**
- * Projects, in bay order.
- * To add one: copy a block, change its `es` and `en` texts
- * and save its drawing as assets/vehicles/<vehicle>.svg.
- * `singleLight` is for vehicles with one headlight, like the motorcycle.
+ * Projects, in street order.
+ * To change one, edit its `es` and `en` texts.
+ * `shop` is its building in js/data/shops.js.
  */
 export const projects = [
   {
     id: 'yourtruck',
-    vehicle: 'truck',
+    shop: 'depot',
     name: { es: 'YourTruck', en: 'YourTruck' },
     text: {
       es: 'Plataforma de transporte de carga pesada. API REST por capas, pagos con Mercado Pago, rutas con Google Directions y respaldo en OSRM, acceso con JWT y doble factor, y un panel con estadísticas de envíos e ingresos.',
@@ -20,7 +19,7 @@ export const projects = [
   },
   {
     id: 'pet-adoption',
-    vehicle: 'pets',
+    shop: 'petShop',
     name: { es: 'Adopción de mascotas', en: 'Pet adoption' },
     text: {
       es: 'Tres microservicios con patrón CQRS. Se escribe en MongoDB, se lee en PostgreSQL y cada adopción publica un evento en RabbitMQ que sincroniza los dos lados.',
@@ -33,7 +32,7 @@ export const projects = [
   },
   {
     id: 'rag',
-    vehicle: 'rag',
+    shop: 'university',
     name: { es: 'Asistente RAG', en: 'RAG assistant' },
     text: {
       es: 'Responde en lenguaje natural preguntas sobre el parqueadero de la Universidad Central. Recolecté, depuré e indexé los datos, y el asistente responde solo con base en ellos.',
@@ -46,8 +45,7 @@ export const projects = [
   },
   {
     id: 'auto-publishing',
-    vehicle: 'video',
-    singleLight: true,
+    shop: 'studio',
     name: { es: 'Publicación automática', en: 'Automated publishing' },
     text: {
       es: 'Automatización que sube videos a YouTube y publica contenido sin repetir el proceso a mano.',
@@ -57,7 +55,7 @@ export const projects = [
   },
   {
     id: 'bigquery',
-    vehicle: 'bq',
+    shop: 'bank',
     name: { es: 'Datos en BigQuery', en: 'Data in BigQuery' },
     text: {
       es: 'Consultas y análisis de grandes volúmenes de datos en Google BigQuery.',
@@ -67,7 +65,7 @@ export const projects = [
   },
   {
     id: 'cloud',
-    vehicle: 'cloud',
+    shop: 'serverTower',
     name: { es: 'Nube y seguridad', en: 'Cloud and security' },
     text: {
       es: 'Máquinas virtuales en Google Cloud para desplegar y probar aplicaciones con Nginx, y análisis de paquetes de red con Kali Linux.',

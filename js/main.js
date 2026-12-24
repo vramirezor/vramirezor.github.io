@@ -4,14 +4,20 @@ import { skills, studies } from './data/profile.js';
 import { texts } from './data/texts.js';
 import { renderColumns } from './columns.js';
 import { applyTexts, initialLanguage, otherLanguage, saveLanguage } from './language.js';
-import { createParking } from './parking.js';
+import { createStreet } from './street.js';
 import { currentTheme, onThemeChange, restoreTheme, toggleTheme } from './theme.js';
 
 const byId = (id) => document.getElementById(id);
 const languageButton = byId('lang-toggle');
 const themeButton = byId('theme-toggle');
 
-const parking = createParking({ bays: byId('bays'), ticket: byId('ticket'), projects });
+const street = createStreet({
+  view: byId('street-view'),
+  scene: byId('street-scene'),
+  list: byId('shops'),
+  card: byId('project'),
+  projects,
+});
 let language = initialLanguage();
 
 function renderThemeButton() {
@@ -33,7 +39,7 @@ function renderCvLinks() {
 function render() {
   applyTexts(language, texts[language]);
   languageButton.lang = otherLanguage(language);
-  parking.render(language, texts[language].spot);
+  street.render(language);
   renderColumns(byId('skills'), skills, language);
   renderColumns(byId('studies'), studies, language);
   renderCvLinks();

@@ -1,85 +1,75 @@
 import { element } from './dom.js';
-
-const SVG = 'http://www.w3.org/2000/svg';
+import { shops } from './data/shops.js';
 
 /**
- * The parking lot: renders the bays and shows the ticket of the selected one.
+ * The street: renders one button per shop and shows the project of the selected one.
  * It receives everything it needs, so it knows nothing about stored settings or the rest of the page.
  */
-export function createParking({ bays, ticket, projects }) {
-  let selectedId = projects[0].id;
+export function createStreet({ view, scene, list, card, projects }) {
+  let selected = projects[0];
   let language;
-  let spotLabel;
 
-  const buttons = projects.map((project, index) => createBay(project, index + 1, () => select(project.id)));
-  bays.append(...buttons.map(({ button }) => button));
+  const buttons = projects.map((project) => createShop(shops[project.shop], () => select(project)));
+  list.append(...buttons.map(({ button }) => button));
+  scene.addEventListener('click', (event) => select(projectAt(event)));
 
-  function select(id) {
-    selectedId = id;
+  function select(project) {
+    if (!project) return;
+    selected = project;
     update();
-    ticket.scrollIntoView({ block: 'nearest' });
+    card.scrollIntoView({ block: 'nearest' });
+  }
+
+  function projectAt({ clientX }) {
+    const { left, width } = scene.getBoundingClientRect();
+    const x = ((clientX - left) / width) * 320;
+    return projects.find(({ shop }) => x >= shops[shop].left && x <= shops[shop].left + shops[shop].width);
   }
 
   function update() {
     projects.forEach((project, index) => {
       const { button, name } = buttons[index];
-      const isSelected = project.id === selectedId;
       name.textContent = project.name[language];
-      button.setAttribute('aria-pressed', isSelected);
-      if (isSelected) ticket.replaceChildren(...createTicket(project, index + 1, language, spotLabel));
+      button.setAttribute('aria-pressed', project === selected);
     });
+    walkTo(shops[selected.shop].stop);
+    card.replaceChildren(...createCard(selected, language));
+  }
+
+  /** Moves the walker and, when the street does not fit on screen, follows it. */
+  function walkTo(stop) {
+    scene.style.setProperty('--stop', stop);
+    view.scrollLeft = (stop / 320) * scene.offsetWidth - view.clientWidth / 2;
   }
 
   return {
-    render(nextLanguage, nextSpotLabel) {
+    render(nextLanguage) {
       language = nextLanguage;
-      spotLabel = nextSpotLabel;
       update();
     },
   };
 }
 
-function createBay(project, number, onClick) {
-  const vehicle = element('span', {
-    className: project.singleLight ? 'vehicle vehicle--single' : 'vehicle',
-  });
-  vehicle.append(createDrawing(project.vehicle));
-  const name = element('span', { className: 'bay__name' });
+function createShop({ left, width }, onClick) {
+  const name = element('span', { className: 'shop__name pixel-box' });
   const button = element('button', {
     type: 'button',
-    className: 'bay',
-    children: [element('span', { className: 'bay__number', text: String(number) }), vehicle, name],
+    className: 'shop',
+    style: `--left: ${left}; --width: ${width}`,
+    children: [name],
   });
   button.addEventListener('click', onClick);
   return { button, name };
 }
 
-/** With <use>, the drawing inherits the page's color variables. */
-function createDrawing(vehicle) {
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('viewBox', '0 -12 140 262');
-  svg.setAttribute('aria-hidden', 'true');
-  const use = document.createElementNS(SVG, 'use');
-  use.setAttribute('href', `assets/vehicles/${vehicle}.svg#vehicle`);
-  svg.append(use);
-  return svg;
-}
-
-function createTicket(project, number, language, spotLabel) {
+function createCard(project, language) {
   return [
+    element('h3', { text: project.name[language] }),
     element('div', {
-      className: 'ticket__stub',
+      className: 'project__text',
       children: [
-        element('p', { text: spotLabel }),
-        element('p', { className: 'ticket__number', text: String(number) }),
-      ],
-    }),
-    element('div', {
-      className: 'ticket__body',
-      children: [
-        element('h3', { text: project.name[language] }),
         element('p', { text: project.text[language] }),
-        element('p', { className: 'ticket__stack', text: project.stack[language] }),
+        element('p', { className: 'project__stack', text: project.stack[language] }),
       ],
     }),
   ];

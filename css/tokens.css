@@ -6,55 +6,94 @@
 :root {
   color-scheme: light dark;
 
-  --floor: light-dark(#fff, #141517);      /* page background */
-  --ink: light-dark(#232528, #ededea);     /* text */
-  --asphalt: light-dark(#eeefed, #222427); /* parking lot background */
-  --on-asphalt: light-dark(#232528, #fff);
-  --on-color: #232528;                     /* text on --ticket and --contact */
+  /* Page. These values are the pink palette, the default one. */
+  --ink: light-dark(#33292e, #f6e6eb);    /* text */
+  --panel: light-dark(#fff, #38323f);     /* buttons and project card */
+  --ground: light-dark(#fbd9e0, #2b2530); /* sections under the street */
+  --contact: light-dark(#ffd23f, #f9bccb);
+  --on-contact: #33292e;
+  --button: light-dark(#33292e, #ffd23f);
+  --on-button: light-dark(#fff, #33292e);
+  --selected: #ffd23f;                    /* chosen shop */
+  --on-selected: #33292e;
+  --on-road: #fff;
 
-  --paint: #ffd23f;                        /* parking lines */
-  --name: light-dark(#232528, var(--paint)); /* name and bay numbers */
-  --ticket: #ffd23f;                       /* project ticket */
-  --contact: #ffd23f;                      /* contact section background */
-  --button: light-dark(#232528, var(--paint));
-  --on-button: light-dark(#fff, #232528);
+  /* Sky and landscape */
+  --sky: light-dark(#ffe6ec, #231f2b);
+  --sky-low: light-dark(#ffd6df, #2f2838);
+  --hill: light-dark(#f7bccb, #3c3145);
+  --hill-near: light-dark(#eda5b8, #31293b);
+  --sun: light-dark(#ffd23f, #fff1c2);
+  --star: light-dark(transparent, #ffe9a8);
+  --cloud: light-dark(#fff, #40384c);
+  --cloud-shade: light-dark(#fbd3dc, #352e40);
+  --tree: light-dark(#e58aa1, #7b4459);
+  --tree-shade: light-dark(#c96d86, #5b3044);
+  --trunk: light-dark(#6b4f4a, #2e2326);
 
-  --vehicle-white: #fff;
-  --vehicle-white-shade: #d2d5d9;
-  --vehicle-yellow: #ffc928;
-  --vehicle-yellow-shade: #dba40c;
-  --vehicle-pink: #f7b3c2;
-  --vehicle-pink-shade: #de8fa1;
-  --beam-opacity: light-dark(#ffe98a66, #ffe98acc);
+  /* Street and buildings */
+  --road: light-dark(#4d5057, #26272c);
+  --sidewalk: light-dark(#d9dbdf, #565860);
+  --sidewalk-shade: light-dark(#b9bdc3, #3f4148);
+  --window: light-dark(#dbe6ee, #ffdf6b);
+  --bulb: light-dark(#fff, #ffe08a);
+  --lamp-glow: light-dark(transparent, #ffe08a);
+  --stone: light-dark(#f4f4f2, #8b8a97);
+  --stone-shade: light-dark(#cdd0d4, #6a6976);
+  --outline: light-dark(#33292e, #141116);
+  --white: light-dark(#fff, #d9d5e0);
+  --white-shade: light-dark(#d2d5d9, #9a97a5);
+  --yellow: light-dark(#ffd23f, #c9992b);
+  --yellow-shade: light-dark(#dba40c, #8f6a18);
+  --pink: light-dark(#f9bccb, #b96f86);
+  --pink-shade: light-dark(#e08fa3, #8d4d63);
+  --gray: light-dark(#a3a8af, #5d616a);
+  --gray-shade: light-dark(#6d7279, #3e4149);
 
-  --font-body: 'Barlow', system-ui, sans-serif;
-  --font-sign: 'Barlow Condensed', Impact, sans-serif;
+  /* Walker */
+  --hair: light-dark(#1d1a1e, #0e0c10);
+  --hair-shine: #3a343b;
+  --skin: light-dark(#f3c9a9, #e0b294);
+  --eyes: light-dark(#33292e, #0e0c10);
+  --mouth: #c8707f;
+  --shirt: light-dark(#5a5f67, #8b909a);
+  --pants: light-dark(#8d9298, #6d7279);
+
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-sign: 'Pixelify Sans', monospace;
 
   --gutter: clamp(18px, 5vw, 72px);
-  --line: 8px;
+  --pixel: 4px; /* thickness of pixel borders */
 }
 
-:root[data-palette='pink'] {
-  --floor: light-dark(#fff5f7, #1d181b);
-  --ink: light-dark(#33292e, #fbe3e8);
-  --asphalt: light-dark(#fbcdd8, #2f272b);
-  --on-asphalt: light-dark(#33292e, #fff);
-  --paint: light-dark(#fff, #fbcdd8);
-  --name: light-dark(#33292e, #fbcdd8);
-  --ticket: light-dark(#ffd95a, #fbcdd8);
-  --contact: light-dark(#ffd95a, #fbcdd8);
-  --button: light-dark(#33292e, #fbcdd8);
-  --on-button: light-dark(#fff, #33292e);
-  /* On the pink background, pink vehicles turn gray so they stand out. */
-  --vehicle-pink: light-dark(#7b7f86, #f7b3c2);
-  --vehicle-pink-shade: light-dark(#5f636a, #de8fa1);
+:root[data-palette='yellow'] {
+  --ink: light-dark(#2f2a1e, #fbf1d6);
+  --panel: light-dark(#fff, #38342a);
+  --ground: light-dark(#ffefb8, #2a2720);
+  --contact: light-dark(#f9bccb, #ffd23f);
+  --sky: light-dark(#fff7dc, #22201b);
+  --sky-low: light-dark(#ffedb3, #2d2a21);
+  --hill: light-dark(#ffe08a, #3b3628);
+  --hill-near: light-dark(#f7cf62, #302c21);
+  --sun: light-dark(#f9a8bb, #fff1c2);
+  --cloud: light-dark(#fff, #3d392e);
+  --cloud-shade: light-dark(#ffe9a6, #332f26);
+  --tree: light-dark(#eaa92a, #7a6330);
+  --tree-shade: light-dark(#c4860f, #574621);
 }
 
 :root[data-palette='gray'] {
-  --asphalt: light-dark(#dcdee1, #222427);
-  --paint: light-dark(#fff, #dfe1e4);
-  --ticket: #fbd5dd;
-  --contact: light-dark(#c9ccd1, #dfe1e4);
+  --ink: light-dark(#26282c, #eceef0);
+  --panel: light-dark(#fff, #34373c);
+  --ground: light-dark(#e3e6e9, #26282b);
+  --sky: light-dark(#f2f4f5, #1d1e21);
+  --sky-low: light-dark(#e3e6e9, #282a2e);
+  --hill: light-dark(#cfd3d8, #35383d);
+  --hill-near: light-dark(#b9bec4, #2c2f33);
+  --cloud: light-dark(#fff, #3a3d42);
+  --cloud-shade: light-dark(#d5d9dd, #303338);
+  --tree: light-dark(#8d9298, #5b5f66);
+  --tree-shade: light-dark(#6d7279, #43464c);
 }
 
 :root[data-theme='light'] { color-scheme: light; }

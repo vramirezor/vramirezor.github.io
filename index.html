@@ -9,66 +9,80 @@
   <meta name="theme-color" content="#2f272b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Valentina Ramírez, ingeniería de sistemas">
-  <meta property="og:description" content="Seis proyectos estacionados. Elige un puesto.">
+  <meta property="og:description" content="Seis proyectos en una calle. Elige un local.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Pixelify+Sans:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/parking.css">
+  <link rel="stylesheet" href="css/street.css">
   <script type="module" blocking="render" src="js/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#projects" data-i18n="skip">Saltar a los proyectos</a>
 
-  <header class="lot">
+  <header class="sky">
     <nav class="nav wrap" aria-label="Principal" data-i18n-label="navLabel">
       <strong>Bogotá, Colombia</strong>
       <div class="nav__items">
         <a href="#projects" data-i18n="navProjects">Proyectos</a>
         <a href="#contact" data-i18n="navContact">Contacto</a>
-        <button type="button" class="pill" id="lang-toggle" data-i18n="langToggle" lang="en">English</button>
-        <button type="button" class="pill" id="theme-toggle">Oscuro</button>
+        <button type="button" class="pill pixel-box" id="lang-toggle" data-i18n="langToggle" lang="en">English</button>
+        <button type="button" class="pill pixel-box" id="theme-toggle">Oscuro</button>
       </div>
     </nav>
     <div class="intro wrap">
       <h1>Valentina Ramírez</h1>
       <div class="about">
-        <img class="portrait" id="portrait" alt="Valentina Ramírez" width="400" height="500" hidden>
+        <img class="portrait pixel-box" id="portrait" alt="Valentina Ramírez" width="400" height="500" hidden>
         <div>
           <p data-i18n="intro">Estudio último semestre de Ingeniería de Sistemas en la Universidad Central, en Bogotá. Busco mi práctica profesional en datos, desarrollo, automatización o IA.</p>
-          <a class="cv" data-cv data-i18n="downloadCv" href="assets/cv/Valentina_Ramirez_CV.pdf" download>Descargar mi CV</a>
+          <a class="cv pixel-box" data-cv data-i18n="downloadCv" href="assets/cv/Valentina_Ramirez_CV.pdf" download>Descargar mi CV</a>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="lot projects" id="projects" aria-labelledby="projects-title">
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="sky">
+        <h2 class="projects__title wrap" id="projects-title" data-i18n="projectsTitle">Seis proyectos en una calle. Elige un local.</h2>
+      </div>
+      <div class="street">
+        <div class="street__view" id="street-view" tabindex="-1" aria-hidden="true">
+          <div class="street__scene" id="street-scene">
+            <svg class="street__drawing" viewBox="0 0 320 128"><use href="assets/street/scene.svg#scene"></use></svg>
+            <svg class="walker" viewBox="0 0 12 21"><use href="assets/street/walker.svg#walker"></use></svg>
+          </div>
+        </div>
+        <div class="shops" id="shops"></div>
+      </div>
       <div class="wrap">
-        <h2 id="projects-title" data-i18n="projectsTitle">Seis proyectos estacionados. Elige un puesto.</h2>
-        <div class="bays" id="bays"></div>
-        <article class="ticket" id="ticket" aria-live="polite"></article>
+        <article class="project pixel-box" id="project" aria-live="polite"></article>
         <noscript><p>Activa JavaScript para ver los proyectos, o visita <a href="https://github.com/vramirezor">mi GitHub</a>.</p></noscript>
       </div>
     </section>
 
-    <section class="section wrap" aria-labelledby="skills-title">
-      <h2 id="skills-title" data-i18n="skillsTitle">Con qué trabajo</h2>
-      <div class="columns" id="skills"></div>
-    </section>
+    <div class="ground">
+      <svg class="ground__drawing" viewBox="0 0 320 10" aria-hidden="true"><use href="assets/street/road-edge.svg#road-edge"></use></svg>
+      <section class="section wrap" aria-labelledby="skills-title">
+        <h2 id="skills-title" data-i18n="skillsTitle">Lo que hay debajo: con qué trabajo</h2>
+        <div class="columns" id="skills"></div>
+      </section>
 
-    <section class="section section--tight wrap" aria-labelledby="studies-title">
-      <h2 id="studies-title" data-i18n="studiesTitle">Formación e idiomas</h2>
-      <div class="columns" id="studies"></div>
-    </section>
+      <section class="section section--tight wrap" aria-labelledby="studies-title">
+        <h2 id="studies-title" data-i18n="studiesTitle">Formación e idiomas</h2>
+        <div class="columns" id="studies"></div>
+      </section>
+      <svg class="ground__drawing" viewBox="0 0 320 20" aria-hidden="true"><use href="assets/street/buried.svg#buried"></use></svg>
+    </div>
   </main>
 
   <footer class="contact" id="contact">
     <div class="wrap">
-      <h2 data-i18n="contactTitle">¿Tienen puesto para una practicante?</h2>
+      <h2 data-i18n="contactTitle">¿Hay un local libre en tu calle?</h2>
       <p data-i18n="availability">Disponible de inmediato, tiempo completo, por seis meses. Me gradúo en junio de 2027.</p>
       <ul class="links">
         <li><a data-cv data-i18n="downloadCv" href="assets/cv/Valentina_Ramirez_CV.pdf" download>Descargar mi CV</a></li>
