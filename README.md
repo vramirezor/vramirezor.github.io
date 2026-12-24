@@ -22,10 +22,11 @@ Then open http://localhost:8000. The Live Server extension for VS Code works too
 | Any other text | `js/data/texts.js` (and the initial text in `index.html`) |
 | The active palette, default language or theme | `js/config.js` |
 | Palette colors and fonts | `css/tokens.css` |
-| The vehicles | `assets/vehicles/` |
+| The street, the walker and the buildings | `assets/street/` |
+| Where each shop is | `js/data/shops.js` |
 
 ## How it is organized
 
-- `js/main.js` wires the modules together. Each module does one thing: language, theme, parking lot, columns.
+- `js/main.js` wires the modules together. Each module does one thing: language, theme, street, columns.
 - Content is separate from code, so adding a project never touches the logic.
-- `npm test` checks that no translation or drawing is missing (requires Node 20 or later).
+- `npm test` checks that no translation, shop or file is missing (requires Node 20 or later).
