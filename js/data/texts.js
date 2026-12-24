@@ -1,8 +1,8 @@
 /** Static page texts. Each key matches a data-i18n attribute in the HTML. */
 export const texts = {
   es: {
-    pageTitle: 'Valentina Ramírez, ingeniería de sistemas',
-    pageDescription: 'Portafolio de Valentina Ramírez, estudiante de último semestre de Ingeniería de Sistemas en Bogotá. Datos, desarrollo, automatización e IA.',
+    pageTitle: 'Valentina Ramirez, ingeniería de sistemas',
+    pageDescription: 'Portafolio de Valentina Ramirez, estudiante de último semestre de Ingeniería de Sistemas en Bogotá. Datos, desarrollo, automatización e IA.',
     skip: 'Saltar a los proyectos',
     navLabel: 'Principal',
     navProjects: 'Proyectos',
@@ -21,8 +21,8 @@ export const texts = {
     availability: 'Disponible de inmediato, tiempo completo, por seis meses. Me gradúo en junio de 2027.',
   },
   en: {
-    pageTitle: 'Valentina Ramírez, systems engineering',
-    pageDescription: 'Portfolio of Valentina Ramírez, final-semester Systems Engineering student in Bogotá. Data, development, automation and AI.',
+    pageTitle: 'Valentina Ramirez, systems engineering',
+    pageDescription: 'Portfolio of Valentina Ramirez, final-semester Systems Engineering student in Bogotá. Data, development, automation and AI.',
     skip: 'Skip to projects',
     navLabel: 'Main',
     navProjects: 'Projects',

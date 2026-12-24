@@ -1,4 +1,4 @@
-# Valentina Ramírez's portfolio
+# Valentina Ramirez's portfolio
 
 A bilingual (Spanish and English) site in plain HTML, CSS and JavaScript. No frameworks, no build step.
 
