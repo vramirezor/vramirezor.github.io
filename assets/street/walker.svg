@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 21">
+<g id="walker">
+<path style="fill: var(--hair)" d="M3 0h6v3h-6zM2 1h1v10h-1zM9 1h1v9h-1zM1 2h1v10h-1zM10 2h1v9h-1zM3 3h1v1h-1zM8 3h1v1h-1zM3 8h1v2h-1zM8 8h1v1h-1zM9 11h1v1h-1zM9 14h1v1h-1z"/>
+<path style="fill: var(--skin)" d="M4 3h4v2h-4zM3 4h1v4h-1zM8 4h1v4h-1zM5 5h2v2h-2zM4 6h1v3h-1zM7 6h1v3h-1zM5 7h1v3h-1zM6 8h1v2h-1zM2 11h1v4h-1zM9 12h1v2h-1z"/>
+<path style="fill: var(--eyes)" d="M4 5h1v1h-1zM7 5h1v1h-1z"/>
+<path style="fill: var(--mouth)" d="M6 7h1v1h-1z"/>
+<path style="fill: var(--shirt)" d="M4 9h1v6h-1zM7 9h1v6h-1zM3 10h1v5h-1zM5 10h2v5h-2zM8 10h1v5h-1z"/>
+<path style="fill: var(--hair-shine)" d="M8 9h1v1h-1zM9 10h1v1h-1z"/>
+<path style="fill: var(--pants)" d="M3 15h6v3h-6zM3 18h2v2h-2zM7 18h2v2h-2z"/>
+<path style="fill: var(--yellow)" d="M2 20h3v1h-3zM7 20h3v1h-3z"/>
+</g>
+</svg>
